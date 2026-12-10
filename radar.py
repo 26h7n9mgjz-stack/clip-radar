@@ -1,11 +1,11 @@
-"""Cloud-Radar für „Daily Clips": läuft auf GitHub Actions alle ~15 Minuten, auch wenn der Mac aus ist.
+"""Cloud-Radar für „Daily Clips": läuft auf GitHub Actions alle ~10 Minuten, auch wenn der Mac aus ist.
 Prüft die Twitch-Kanäle aus kanaele.txt und schickt eine Push-Nachricht (ntfy) für jeden NEUEN Clip,
 der schnell Aufrufe sammelt. Postet nichts und lädt keine Videos – reine Benachrichtigung.
 Lokal testen ohne Push:  python3 radar.py --trocken"""
 import json, os, subprocess, sys, time, urllib.request, pathlib
 from concurrent.futures import ThreadPoolExecutor
 
-SCHWELLE = 80        # Aufrufe pro Stunde, ab der ein Clip als „heiß" gilt
+SCHWELLE = 60        # Aufrufe pro Stunde, ab der ein Clip als „heiß" gilt
 MIN_AUFRUFE = 40     # sehr frische Clips mit Zufallswerten ignorieren
 FENSTER_H = 3        # nur Clips der letzten 3 Stunden
 HIER = pathlib.Path(__file__).parent
