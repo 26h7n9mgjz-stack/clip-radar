@@ -1,7 +1,7 @@
 name: Clip-Radar
 on:
   schedule:
-    - cron: "*/15 * * * *"   # alle 15 Minuten (GitHub startet manchmal einige Minuten später)
+    - cron: "*/10 * * * *"   # alle 10 Minuten (GitHub startet manchmal einige Minuten später)
   workflow_dispatch: {}       # zusätzlich per Knopf startbar (Actions -> Clip-Radar -> Run workflow)
 permissions:
   contents: write             # nur um gemeldet.json zu speichern (verhindert doppelte Pushes)
